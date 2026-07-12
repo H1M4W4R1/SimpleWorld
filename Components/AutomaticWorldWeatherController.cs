@@ -25,17 +25,35 @@ namespace Systems.SimpleWorld.Components
         public float ElapsedSeconds => _elapsedSeconds;
         public float DurationSeconds => _durationSeconds;
 
-        public void AddWeatherEffect(WeatherEffect weatherEffect)
+        public bool TryAddWeatherEffect(WeatherEffect weatherEffect)
         {
-            if (!weatherEffect || _weatherEffects.Contains(weatherEffect)) return;
+            if (!weatherEffect || _weatherEffects.Contains(weatherEffect)) return false;
             _weatherEffects.Add(weatherEffect);
+            return true;
         }
 
-        public bool RemoveWeatherEffect(WeatherEffect weatherEffect)
+        public bool TryRemoveWeatherEffect(WeatherEffect weatherEffect)
         {
             if (!weatherEffect) return false;
             return _weatherEffects.Remove(weatherEffect);
         }
+
+        public bool TryAddWeatherEffect<TWeatherEffect>()
+            where TWeatherEffect : WeatherEffect, new()
+        {
+            TWeatherEffect weatherEffect = WeatherEffectDatabase.GetExact<TWeatherEffect>();
+            if (ReferenceEquals(weatherEffect, null)) return false;
+            return TryAddWeatherEffect(weatherEffect);
+        }
+
+        public bool TryRemoveWeatherEffect<TWeatherEffect>()
+            where TWeatherEffect : WeatherEffect, new()
+        {
+            TWeatherEffect weatherEffect = WeatherEffectDatabase.GetExact<TWeatherEffect>();
+            if (ReferenceEquals(weatherEffect, null)) return false;
+            return TryRemoveWeatherEffect(weatherEffect);
+        }
+
 
         public void EnableConfiguredWeatherEffects()
         {
@@ -87,8 +105,7 @@ namespace Systems.SimpleWorld.Components
         {
             if (deltaTimeSeconds < 0f) return;
             _elapsedSeconds += deltaTimeSeconds;
-            if (_durationSeconds <= 0f || _elapsedSeconds >= _durationSeconds)
-                SelectNextWeather();
+            if (_durationSeconds <= 0f || _elapsedSeconds >= _durationSeconds) SelectNextWeather();
         }
 
         private int GetNextIndex()

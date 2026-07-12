@@ -36,8 +36,6 @@ namespace Systems.SimpleWorld.Tests
             _controllerObject.SetActive(false);
             AutomaticStellarBodyController controller =
                 _controllerObject.AddComponent<AutomaticStellarBodyController>();
-            controller.Sun = _sun;
-            controller.Moon = _moon;
             controller.UseSystemTime = false;
             controller.DayDurationSeconds = 120f;
             _controllerObject.SetActive(true);
@@ -147,8 +145,8 @@ namespace Systems.SimpleWorld.Tests
             AutomaticWorldWeatherController controller =
                 _weatherControllerObject.GetComponent<AutomaticWorldWeatherController>();
 
-            controller.AddWeatherEffect(firstEffect);
-            controller.AddWeatherEffect(secondEffect);
+            controller.TryAddWeatherEffect(firstEffect);
+            controller.TryAddWeatherEffect(secondEffect);
             controller.EnableConfiguredWeatherEffects();
 
             Assert.AreEqual(2, Systems.SimpleWorld.Utility.WorldAPI.ActiveWeatherEffects.Count);

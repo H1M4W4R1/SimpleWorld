@@ -21,8 +21,8 @@ namespace Systems.SimpleWorld.Components
                 return _sunLight;
             }
         }
-        public float BaseIntensity { get => _baseIntensity; set => _baseIntensity = Mathf.Max(0f, value); }
-        public Color BaseColor { get => _baseColor; set => _baseColor = value; }
+        public float BaseIntensity => _baseIntensity;
+        public Color BaseColor => _baseColor;
 
         private void Awake()
         {

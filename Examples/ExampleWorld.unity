@@ -292,7 +292,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SimpleWorld::Systems.SimpleWorld.Components.WorldMoon
   _moonLight: {fileID: 857104515}
-  _disableBelowHorizon: 1
   _baseIntensity: 0.1
   _baseColor: {r: 0.65, g: 0.75, b: 1, a: 1}
 --- !u!108 &857104515
@@ -436,7 +435,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SimpleWorld::Systems.SimpleWorld.Components.WorldSun
   _sunLight: {fileID: 862674202}
-  _disableBelowHorizon: 1
   _baseIntensity: 1
   _baseColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!108 &862674202
@@ -530,7 +528,7 @@ GameObject:
   - component: {fileID: 1204428523}
   - component: {fileID: 1204428522}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: StellarController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -552,8 +550,12 @@ MonoBehaviour:
   _moon: {fileID: 857104514}
   _latitude: 53.112274
   _longitude: 20.383726
-  _dayDurationSeconds: 120
+  _dayDurationSeconds: 15
   _useSystemTime: 0
+  _controlRenderSettingsSun: 1
+  _drawCurveGizmos: 1
+  _curveGizmoSamples: 48
+  _curveGizmoRadius: 10
 --- !u!4 &1204428523
 Transform:
   m_ObjectHideFlags: 0
@@ -564,6 +566,55 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -46.84365, y: 0.49999, z: 111.34161}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1210503700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1210503702}
+  - component: {fileID: 1210503701}
+  m_Layer: 0
+  m_Name: WeatherController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1210503701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210503700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68d9cf82370d4524a6ba673a56f17d0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SimpleWorld::Systems.SimpleWorld.Components.AutomaticWorldWeatherController
+  _weatherEffects:
+  - {fileID: 11400000, guid: 24b8a9167b8dbdf439de5c42ed10b366, type: 2}
+  - {fileID: 11400000, guid: d2a7d573517159048920944b938298dc, type: 2}
+  _randomizeOrder: 1
+  _randomSeed: 1
+--- !u!4 &1210503702
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210503700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.51544, y: 0.5, z: -0.0337}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -941,3 +992,4 @@ SceneRoots:
   - {fileID: 862674203}
   - {fileID: 857104516}
   - {fileID: 1204428523}
+  - {fileID: 1210503702}

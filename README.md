@@ -33,6 +33,8 @@ public sealed class WorldSetup : MonoBehaviour
 
 `WorldAPI.CalculateSunPosition` and `WorldAPI.CalculateMoonPosition` return a `StellarBodyPosition` containing the light rotation, elevation in degrees, and distance. `CalculateStellarEffectColor` returns the day/night tint used by the global `_SimpleWorldTint` shader property. The automatic controller assigns the configured `WorldSun` light as `RenderSettings.sun` while enabled, so Unity's sky and ambient calculations do not switch between the moon and sun directional lights during sunrise or sunset. It also keeps direct sunlight at zero until the sun reaches the visible horizon, then fades it to full intensity over the next few degrees while the separate tint curve eases twilight in before direct sunlight appears.
 
+Selecting `AutomaticStellarBodyController` in the Scene view can draw sun and moon day-curve gizmos for assigned `WorldSun` and `WorldMoon` references. The gizmo fields are inspector-only debug settings, with controls for visibility, sample count, and drawing radius.
+
 ## Weather effects
 
 Derive a `WeatherEffect` asset. The asset owns its duration and all visual or gameplay changes. Put shader, fog, particle, audio, and other state changes in `OnWeatherEnabled` and `OnWeatherDisabled`.
