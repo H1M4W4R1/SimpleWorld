@@ -35,6 +35,18 @@ namespace Systems.SimpleWorld.Components
         public bool UseSystemTime { get => _useSystemTime; set => _useSystemTime = value; }
         public DateTime CurrentDateTime => _currentDateTime;
 
+        /// <summary>
+        ///     Assigns the stellar body components controlled by this instance.
+        /// </summary>
+        public void SetStellarBodies(WorldSun sun, WorldMoon moon)
+        {
+            _sun = sun;
+            _moon = moon;
+
+            if (!isActiveAndEnabled) return;
+            UpdateWorld(0f);
+        }
+
         private void Awake()
         {
             _currentDateTime = DateTime.UtcNow;

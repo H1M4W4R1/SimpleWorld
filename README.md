@@ -22,9 +22,12 @@ using UnityEngine;
 public sealed class WorldSetup : MonoBehaviour
 {
     [SerializeField] private AutomaticStellarBodyController _controller;
+    [SerializeField] private WorldSun _sun;
+    [SerializeField] private WorldMoon _moon;
 
     private void Start()
     {
+        _controller.SetStellarBodies(_sun, _moon);
         _controller.UseSystemTime = false;
         _controller.SetDateTime(new DateTime(2024, 6, 21, 12, 0, 0, DateTimeKind.Utc));
     }
